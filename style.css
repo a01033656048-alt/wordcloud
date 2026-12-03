@@ -1,0 +1,227 @@
+/* ============================================================
+   [1] 기본 초기화 및 전체 배경 설정
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+  background-color: #0f172a; /* 요청하신 어두운 남색 배경 */
+  color: #f8fafc;            /* 밝은 흰색 계열 기본 글자색 */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   [2] 중앙 카드 레이아웃 (index.html, join.html 공용)
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.card {
+  background-color: #1e293b; /* 요청하신 짙은 회색 카드 */
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.98rem;
+  margin-bottom: 28px;
+}
+
+/* ============================================================
+   [3] 버튼 및 상태 메시지 스타일
+   ============================================================ */
+.btn {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #6366f1; /* 요청하신 보라색 버튼 */
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #4f46e5; /* 마우스를 올렸을 때 약간 진한 보라색 */
+}
+
+.btn-secondary {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #475569;
+}
+
+.status-text {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  min-height: 1.4em;
+}
+
+.error-text {
+  color: #f87171; /* 오류 발생 시 연한 빨간색 */
+}
+
+/* ============================================================
+   [4] 2단계(join.html)용 입력 폼 스타일 미리 정의
+   ============================================================ */
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: #6366f1;
+}
+
+.input-code {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+/* ============================================================
+   [5] 3단계(present.html)용 발표 화면 스타일 미리 정의
+   ============================================================ */
+.present-container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.present-header {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.room-code-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.room-code-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #a5b4fc;
+  background-color: #0f172a;
+  padding: 6px 18px;
+  border-radius: 10px;
+  letter-spacing: 0.15em;
+}
+
+.cloud-board {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  width: 100%;
+  height: 65vh;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================================
+   [6] 모바일 화면 반응형 처리
+   ============================================================ */
+@media (max-width: 600px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+
+  .present-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .room-code-number {
+    font-size: 1.6rem;
+  }
+}
